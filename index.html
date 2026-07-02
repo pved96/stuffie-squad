@@ -37,6 +37,7 @@
     padding:16px; text-align:center; animation:pop .4s ease;
   }
   .screen.active{ display:flex; }
+  #s-select{ justify-content:flex-start; padding-top:22px; padding-bottom:22px; overflow-y:auto; }
   @keyframes pop{ from{opacity:0; transform:scale(.96);} to{opacity:1; transform:scale(1);} }
 
   h1{
@@ -59,24 +60,30 @@
   .btn.teal:active{ box-shadow:0 1px 0 #17847e; }
   .btn.gold{ background:var(--gold); color:#5a4108; box-shadow:0 7px 0 #c8912a,0 12px 22px #00000025; }
   .btn.gold:active{ box-shadow:0 1px 0 #c8912a; }
+  .btn.grass{ background:var(--grass); box-shadow:0 7px 0 #2f8f47,0 12px 22px #00000025; }
+  .btn.grass:active{ box-shadow:0 1px 0 #2f8f47; }
   .link{ background:none; border:none; font-family:var(--font); font-weight:600;
     font-size:18px; color:var(--plum); text-decoration:underline; cursor:pointer; margin-top:16px; padding:8px; }
 
-  .floaty{ position:absolute; width:88px; opacity:.9; animation:float 4s ease-in-out infinite; pointer-events:none; }
+  .diff-list{ display:flex; flex-direction:column; gap:16px; width:100%; max-width:430px; }
+  .big-diff{ width:100%; font-size:22px; line-height:1.15; padding:15px 18px; }
+  .big-diff small{ display:block; font-weight:600; font-size:13px; opacity:.92; margin-top:3px; }
+
+  .floaty{ position:absolute; width:80px; opacity:.9; animation:float 4s ease-in-out infinite; pointer-events:none; }
   @keyframes float{ 0%,100%{ transform:translateY(0) rotate(-4deg);} 50%{ transform:translateY(-18px) rotate(4deg);} }
 
-  .pick-grid{ display:grid; gap:14px; width:100%; max-width:680px; grid-template-columns:repeat(3,1fr); }
+  .pick-grid{ display:grid; gap:12px; width:100%; max-width:700px; grid-template-columns:repeat(3,1fr); }
   @media(max-width:520px){ .pick-grid{ grid-template-columns:repeat(2,1fr);} }
   .card{
-    background:#fff; border-radius:24px; padding:12px 8px 14px; border:4px solid #fff;
+    background:#fff; border-radius:22px; padding:10px 6px 12px; border:4px solid #fff;
     box-shadow:0 8px 0 #00000012,0 14px 26px #00000018; cursor:pointer;
-    transition:transform .12s; display:flex; flex-direction:column; align-items:center; gap:4px; touch-action:manipulation;
+    transition:transform .12s; display:flex; flex-direction:column; align-items:center; gap:3px; touch-action:manipulation;
   }
   .card:hover{ transform:translateY(-6px) rotate(-1deg); }
   .card:active{ transform:translateY(0) scale(.97); }
-  .card svg{ width:84px; height:84px; }
-  .card .cname{ font-weight:700; font-size:15px; color:var(--ink); }
-  .card .cnoise{ font-weight:600; font-size:12px; color:var(--tomato); }
+  .card svg{ width:74px; height:74px; }
+  .card .cname{ font-weight:700; font-size:14px; color:var(--ink); }
+  .card .cnoise{ font-weight:600; font-size:11px; color:var(--tomato); }
 
   .big-stuffie{ width:min(240px,54vw); height:min(240px,54vw); animation:cheer .7s ease-in-out infinite; }
   @keyframes cheer{ 0%,100%{ transform:translateY(0) rotate(-5deg) scale(1);} 50%{ transform:translateY(-14px) rotate(5deg) scale(1.04);} }
@@ -140,17 +147,17 @@
   }
   .overlay.active{ display:flex; }
   .overlay .card-box{
-    background:#fff; border-radius:30px; padding:26px 22px; box-shadow:0 16px 40px #00000040;
-    max-width:430px; width:100%; display:flex; flex-direction:column; align-items:center; gap:10px;
+    background:#fff; border-radius:30px; padding:24px 20px; box-shadow:0 16px 40px #00000040;
+    max-width:440px; width:100%; display:flex; flex-direction:column; align-items:center; gap:9px;
   }
-  .overlay h2{ font-size:clamp(28px,7vw,42px); margin:0; color:var(--grass); }
-  .overlay p{ font-size:18px; margin:0; color:var(--ink); }
+  .overlay h2{ font-size:clamp(26px,7vw,40px); margin:0; color:var(--grass); }
+  .overlay p{ font-size:17px; margin:0; color:var(--ink); }
   .overlay .medal{ font-size:46px; margin:0; }
-  .dance{ display:flex; gap:6px; margin:6px 0; flex-wrap:wrap; justify-content:center; }
-  .dance svg{ width:52px; height:52px; animation:dance 1s ease-in-out infinite; }
-  .dance svg:nth-child(2){ animation-delay:.12s; } .dance svg:nth-child(3){ animation-delay:.24s; }
-  .dance svg:nth-child(4){ animation-delay:.36s; } .dance svg:nth-child(5){ animation-delay:.48s; }
-  @keyframes dance{ 0%,100%{ transform:translateY(0) rotate(-8deg);} 50%{ transform:translateY(-16px) rotate(8deg);} }
+  .dance{ display:flex; gap:5px; margin:6px 0; flex-wrap:wrap; justify-content:center; }
+  .dance svg{ width:46px; height:46px; animation:dance 1s ease-in-out infinite; }
+  .dance svg:nth-child(2n){ animation-delay:.12s; } .dance svg:nth-child(3n){ animation-delay:.24s; }
+  .dance svg:nth-child(4n){ animation-delay:.36s; } .dance svg:nth-child(5n){ animation-delay:.48s; }
+  @keyframes dance{ 0%,100%{ transform:translateY(0) rotate(-8deg);} 50%{ transform:translateY(-14px) rotate(8deg);} }
 
   .confetti{ position:absolute; top:-20px; width:12px; height:16px; z-index:40; border-radius:2px; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(105vh) rotate(720deg);} }
@@ -163,12 +170,22 @@
     <div id="floaties"></div>
     <h1>Stuffie<br><span class="b2">Squad!</span></h1>
     <div class="subtitle">So many cute stuffies! 🧸</div>
-    <button class="btn" onclick="goSelect()">Play!</button>
+    <button class="btn" onclick="goDifficulty()">Play!</button>
+  </section>
+
+  <section id="s-difficulty" class="screen">
+    <div class="screen-title">Choose your challenge!</div>
+    <div class="subtitle" style="margin:0 0 20px">How tricky do you want it? 🌶️</div>
+    <div class="diff-list">
+      <button class="btn grass big-diff" onclick="chooseDiff('easy')">🌱 Easy<small>slow, big & calm — find 3</small></button>
+      <button class="btn gold big-diff" onclick="chooseDiff('medium')">⭐ Medium<small>just right — find 4</small></button>
+      <button class="btn big-diff" onclick="chooseDiff('hard')">🌶️ Super Mac &amp; Cheesy Hard<small>find ALL 9, SUPER fast!</small></button>
+    </div>
   </section>
 
   <section id="s-select" class="screen">
     <div class="screen-title">Pick your stuffie!</div>
-    <div class="subtitle" style="margin:0 0 18px">Which one are you? 🎀</div>
+    <div class="subtitle" style="margin:0 0 16px">Which one are you? 🎀</div>
     <div class="pick-grid" id="pickGrid"></div>
   </section>
 
@@ -185,7 +202,7 @@
     <div id="scene"></div>
     <div class="hud">
       <div class="pill" id="levelPill">🌟 Level 1</div>
-      <div class="pill found-count">Found <b id="foundNum">0</b>/4</div>
+      <div class="pill found-count">Found <b id="foundNum">0</b>/<b id="foundTarget">4</b></div>
       <div class="pill oops-count">😅 <b id="oopsNum">0</b></div>
       <div class="pill me" id="mePill" onclick="playMine()"></div>
     </div>
@@ -211,7 +228,7 @@
 </div>
 
 <script>
-/* ---------- REAL STUFFIE ART ---------- */
+/* ---------- STUFFIE ART ---------- */
 function svgWrap(inner){ return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
 const ART = {
   crow: svgWrap(`
@@ -278,14 +295,76 @@ const ART = {
     <circle cx="57" cy="52" r="9" fill="#fff" stroke="#333" stroke-width="2"/>
     <circle cx="45" cy="54" r="4" fill="#333"/><circle cx="59" cy="54" r="4" fill="#333"/>
     <path d="M40 66 q10 7 20 0" stroke="#FF5B54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M60 23 l9 0 l0 9 Z" fill="#c9b3ef"/>`)
+    <path d="M60 23 l9 0 l0 9 Z" fill="#c9b3ef"/>`),
+  snowman: svgWrap(`
+    <ellipse cx="50" cy="92" rx="20" ry="4" fill="#00000018"/>
+    <circle cx="50" cy="70" r="22" fill="#fff" stroke="#DCE6F0" stroke-width="1.5"/>
+    <circle cx="50" cy="45" r="16" fill="#fff" stroke="#DCE6F0" stroke-width="1.5"/>
+    <circle cx="50" cy="25" r="12" fill="#fff" stroke="#DCE6F0" stroke-width="1.5"/>
+    <rect x="38" y="12" width="24" height="5" rx="2" fill="#8A5CD8"/>
+    <rect x="42" y="1" width="16" height="12" rx="2" fill="#8A5CD8"/>
+    <circle cx="46" cy="23" r="2" fill="#2b2b3a"/><circle cx="54" cy="23" r="2" fill="#2b2b3a"/>
+    <path d="M50 27 L62 29 L50 31 Z" fill="#FF8A1E"/>
+    <circle cx="45" cy="31" r="1" fill="#2b2b3a"/><circle cx="50" cy="32" r="1" fill="#2b2b3a"/><circle cx="55" cy="31" r="1" fill="#2b2b3a"/>
+    <circle cx="50" cy="42" r="2" fill="#2b2b3a"/><circle cx="50" cy="50" r="2" fill="#2b2b3a"/>
+    <rect x="34" y="34" width="32" height="7" rx="3" fill="#FF5B54"/>
+    <rect x="59" y="37" width="7" height="15" rx="3" fill="#FF5B54"/>
+    <path d="M28 46 L10 40 M13 39 L9 40 L11 45" stroke="#8A5A3B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M72 46 L90 40 M87 39 L91 40 L89 45" stroke="#8A5A3B" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
+  ps5: svgWrap(`
+    <ellipse cx="50" cy="92" rx="16" ry="4" fill="#00000018"/>
+    <rect x="42" y="14" width="16" height="74" rx="4" fill="#2b2b3a"/>
+    <path d="M42 16 q-14 2 -14 16 v40 q0 14 14 16 z" fill="#F4F7FB" stroke="#D6DEEA" stroke-width="1.5"/>
+    <path d="M58 16 q14 2 14 16 v40 q0 14 -14 16 z" fill="#F4F7FB" stroke="#D6DEEA" stroke-width="1.5"/>
+    <rect x="46" y="42" width="8" height="24" rx="3" fill="#3FA9F5"/>
+    <circle cx="42" cy="30" r="4.2" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="58" cy="30" r="4.2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+    <circle cx="43" cy="31" r="1.9" fill="#333"/><circle cx="59" cy="31" r="1.9" fill="#333"/>`),
+  soccer: svgWrap(`
+    <ellipse cx="50" cy="90" rx="18" ry="4" fill="#00000018"/>
+    <circle cx="50" cy="50" r="34" fill="#fff" stroke="#333" stroke-width="2"/>
+    <path d="M50 34 L62 43 L57 58 L43 58 L38 43 Z" fill="#2b2b3a"/>
+    <path d="M50 16 L58 22 L50 30 L42 22 Z" fill="#2b2b3a"/>
+    <path d="M20 44 L30 40 L34 50 L26 56 Z" fill="#2b2b3a"/>
+    <path d="M80 44 L70 40 L66 50 L74 56 Z" fill="#2b2b3a"/>
+    <path d="M37 76 L43 67 L50 71 L46 80 Z" fill="#2b2b3a"/>
+    <path d="M63 76 L57 67 L50 71 L54 80 Z" fill="#2b2b3a"/>
+    <circle cx="45" cy="46" r="3" fill="#fff"/><circle cx="55" cy="46" r="3" fill="#fff"/>
+    <circle cx="45" cy="46" r="1.4" fill="#111"/><circle cx="55" cy="46" r="1.4" fill="#111"/>
+    <path d="M45 52 q5 3 10 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>`),
+  fridge: svgWrap(`
+    <ellipse cx="50" cy="92" rx="18" ry="4" fill="#00000018"/>
+    <rect x="26" y="12" width="48" height="78" rx="8" fill="#EAF0F6" stroke="#C6D2DE" stroke-width="1.5"/>
+    <line x1="26" y1="46" x2="74" y2="46" stroke="#C6D2DE" stroke-width="2"/>
+    <rect x="64" y="20" width="4" height="18" rx="2" fill="#9AA8B6"/>
+    <rect x="64" y="52" width="4" height="30" rx="2" fill="#9AA8B6"/>
+    <circle cx="40" cy="30" r="4" fill="#FF5B54"/>
+    <circle cx="43" cy="62" r="4.2" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="55" cy="62" r="4.2" fill="#fff" stroke="#333" stroke-width="1.2"/>
+    <circle cx="44" cy="63" r="1.9" fill="#333"/><circle cx="56" cy="63" r="1.9" fill="#333"/>
+    <path d="M44 70 q6 4 12 0" stroke="#7a8896" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+  clock: svgWrap(`
+    <ellipse cx="50" cy="92" rx="18" ry="4" fill="#00000018"/>
+    <circle cx="30" cy="20" r="9" fill="#F4B92E"/><circle cx="70" cy="20" r="9" fill="#F4B92E"/>
+    <rect x="46" y="9" width="8" height="7" rx="2" fill="#C8912A"/>
+    <rect x="30" y="80" width="8" height="10" rx="2" fill="#C8912A"/><rect x="62" y="80" width="8" height="10" rx="2" fill="#C8912A"/>
+    <circle cx="50" cy="52" r="30" fill="#FF5B54"/>
+    <circle cx="50" cy="52" r="24" fill="#fff"/>
+    <g stroke="#333" stroke-width="2"><line x1="50" y1="30" x2="50" y2="34"/><line x1="50" y1="70" x2="50" y2="74"/><line x1="28" y1="52" x2="32" y2="52"/><line x1="68" y1="52" x2="72" y2="52"/></g>
+    <line x1="50" y1="52" x2="50" y2="39" stroke="#2b2b3a" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="50" y1="52" x2="60" y2="56" stroke="#2b2b3a" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="50" cy="52" r="2.6" fill="#2b2b3a"/>
+    <circle cx="40" cy="60" r="2.6" fill="#FF9FBE" opacity="0.7"/><circle cx="60" cy="60" r="2.6" fill="#FF9FBE" opacity="0.7"/>`)
 };
 const STUFFIES = {
-  crow:    { name:'Goldwing the Crow',   noise:'CAW CAW!',    play:playCrow    },
-  teddy:   { name:'Rosie the Red Bear',  noise:'grr-hug!',    play:playTeddy   },
-  drone:   { name:'Zippy the Drone',     noise:'BZZZ-WHIRR!', play:playDrone   },
-  raccoon: { name:'Rascal the Raccoon',  noise:'chit-chit!',  play:playRaccoon },
-  mag:     { name:'Maggie the Magazine', noise:'fwip fwip!',  play:playMag     },
+  crow:    { name:'Goldwing the Crow',    noise:'CAW CAW!',     play:playCrow    },
+  teddy:   { name:'Rosie the Red Bear',   noise:'grr-hug!',     play:playTeddy   },
+  drone:   { name:'Zippy the Drone',      noise:'BZZZ-WHIRR!',  play:playDrone   },
+  raccoon: { name:'Rascal the Raccoon',   noise:'chit-chit!',   play:playRaccoon },
+  mag:     { name:'Maggie the Magazine',  noise:'fwip fwip!',   play:playMag     },
+  snowman: { name:'Snowy the Snowman',    noise:'sparkle!',     play:playSnowman },
+  ps5:     { name:'Pixel the PS5',        noise:'bloop boop!',  play:playPS5     },
+  soccer:  { name:'Kicky the Soccer Ball',noise:'BOING!',       play:playSoccer  },
+  fridge:  { name:'Freezy the Fridge',    noise:'hummmm!',      play:playFridge  },
+  clock:   { name:'Ticky the Clock',      noise:'tick-tock!',   play:playClock   },
 };
 const KEYS = Object.keys(STUFFIES);
 
@@ -350,7 +429,7 @@ const DECOY = {
       <path d="M30 60 q-4 14 2 26 M42 62 q-2 16 2 28 M50 62 q0 18 0 28 M58 62 q2 16 -2 28 M70 60 q4 14 -2 26"/></g>
     <circle cx="42" cy="42" r="3" fill="#5a3a8a"/><circle cx="58" cy="42" r="3" fill="#5a3a8a"/>
     <path d="M44 50 q6 4 12 0" stroke="#5a3a8a" stroke-width="2" fill="none" stroke-linecap="round"/>`) },
-  dino:{ emoji:'🦕', play:playDino, art: svgWrap(`
+  dino:{ emoji:'🦕', play:playDinoDecoy, art: svgWrap(`
     <ellipse cx="50" cy="90" rx="20" ry="4" fill="#00000018"/>
     <path d="M28 66 q-18 0 -22 -14 q14 4 24 8 z" fill="#5BC873"/>
     <ellipse cx="50" cy="62" rx="26" ry="22" fill="#5BC873"/>
@@ -409,6 +488,11 @@ function playTeddy(){ ensureAudio(); tone(300,0.4,'sine',0,0.3,240); tone(450,0.
 function playDrone(){ ensureAudio(); tone(120,0.5,'sawtooth',0,0.16,220); tone(126,0.5,'sawtooth',0,0.12,232); tone(660,0.18,'square',0.28,0.12,990); }
 function playRaccoon(){ ensureAudio(); [720,900,660,880,700].forEach((x,i)=>tone(x,0.07,'triangle',i*0.07,0.18)); }
 function playMag(){ ensureAudio(); noise(0.12,0,0.3,2600,2); noise(0.12,0.16,0.3,2600,2); tone(200,0.18,'square',0.3,0.14,120); }
+function playSnowman(){ ensureAudio(); [1200,1500,1800].forEach((f,i)=>tone(f,0.12,'sine',i*0.08,0.14)); }
+function playPS5(){ ensureAudio(); tone(400,0.16,'sine',0,0.2,620); tone(700,0.22,'sine',0.16,0.2,950); }
+function playSoccer(){ ensureAudio(); tone(230,0.12,'sine',0,0.24,120); noise(0.05,0,0.2,320,1); }
+function playFridge(){ ensureAudio(); tone(90,0.5,'triangle',0,0.22); tone(93,0.5,'sine',0,0.14); tone(180,0.1,'square',0.5,0.12,120); }
+function playClock(){ ensureAudio(); tone(1400,0.04,'square',0,0.16); tone(1400,0.04,'square',0.18,0.16); tone(1900,0.25,'sine',0.36,0.18); }
 function playFound(){ ensureAudio(); tone(523,0.12,'sine',0,0.25); tone(784,0.16,'sine',0.1,0.25); }
 function playWin(){ ensureAudio(); [523,659,784,1046].forEach((f,i)=>tone(f,0.3,'triangle',i*0.14,0.22)); }
 /* decoy silly sounds + the "nope" buzzer */
@@ -419,7 +503,7 @@ function playWhiteCrow(){ ensureAudio(); tone(520,0.18,'sawtooth',0,0.16,820); }
 function playSoap(){ ensureAudio(); tone(900,0.06,'sine',0,0.18,1500); noise(0.06,0.06,0.15,3200,3); }
 function playDuck(){ ensureAudio(); tone(430,0.1,'sawtooth',0,0.2,300); tone(390,0.1,'sawtooth',0.11,0.2,270); }
 function playJelly(){ ensureAudio(); tone(500,0.3,'sine',0,0.14,720); }
-function playDino(){ ensureAudio(); tone(170,0.35,'sawtooth',0,0.2,90); }
+function playDinoDecoy(){ ensureAudio(); tone(170,0.35,'sawtooth',0,0.2,90); }
 function playBanana(){ ensureAudio(); tone(700,0.08,'triangle',0,0.18,1050); noise(0.05,0.08,0.1,2500,3); }
 
 /* ---------- BACKGROUNDS ---------- */
@@ -505,34 +589,61 @@ const PROPS = {
 };
 
 const LEVELS = [
-  { name:'Cozy Bedroom', bg:BG.bedroom, size:56, speed:92, decoys:['penguin','soap','princess'],
-    chaos:['🫧','⭐','🎈'], chaosCount:7,
+  { name:'Cozy Bedroom', bg:BG.bedroom, size:56, speed:78,
+    decoyPool:['penguin','soap','princess','banana'], decoyBase:3,
+    chaosPool:['🫧','⭐','🎈'], chaosBase:7,
     props:[ {art:PROPS.chest,x:'2%',y:'60%',w:200},{art:PROPS.pillows,x:'70%',y:'55%',w:180},
             {art:PROPS.plant,x:'86%',y:'22%',w:110},{art:PROPS.lamp,x:'44%',y:'6%',w:82} ] },
-  { name:'Sunny Park', bg:BG.park, size:52, speed:116, decoys:['whitecrow','princess','penguin','banana'],
-    chaos:['🦋','🍃','🌸'], chaosCount:8,
+  { name:'Sunny Park', bg:BG.park, size:52, speed:104,
+    decoyPool:['whitecrow','princess','penguin','banana','soap'], decoyBase:4,
+    chaosPool:['🦋','🍃','🌸'], chaosBase:8,
     props:[ {art:PROPS.treeBig,x:'1%',y:'16%',w:210},{art:PROPS.treeBig,x:'74%',y:'26%',w:180},
             {art:PROPS.bush,x:'28%',y:'62%',w:180},{art:PROPS.mushroom,x:'56%',y:'20%',w:100},
             {art:PROPS.basket,x:'62%',y:'66%',w:110} ] },
-  { name:'Outer Space', bg:BG.space, size:50, speed:142, decoys:['whitecrow','princess','penguin','soap','banana'],
-    chaos:['✨','⭐','☄️'], chaosCount:9,
+  { name:'Outer Space', bg:BG.space, size:50, speed:128,
+    decoyPool:['whitecrow','princess','penguin','soap','banana','jellyfish'], decoyBase:5,
+    chaosPool:['✨','⭐','☄️'], chaosBase:9,
     props:[ {art:PROPS.planet,x:'4%',y:'55%',w:180},{art:PROPS.ufo,x:'60%',y:'14%',w:160},
             {art:PROPS.asteroid,x:'40%',y:'60%',w:130},{art:PROPS.planet,x:'70%',y:'62%',w:120} ] },
-  { name:'Underwater Reef', bg:BG.reef, size:48, speed:168, decoys:['rubberduck','jellyfish','soap','penguin','whitecrow'],
-    chaos:['🫧','🐟','🌿'], chaosCount:10,
+  { name:'Underwater Reef', bg:BG.reef, size:48, speed:150,
+    decoyPool:['rubberduck','jellyfish','soap','penguin','whitecrow','banana'], decoyBase:5,
+    chaosPool:['🫧','🐟','🌿'], chaosBase:10,
     props:[ {art:PROPS.coralBig,x:'3%',y:'46%',w:170},{art:PROPS.seaweedTall,x:'40%',y:'40%',w:130},
             {art:PROPS.treasureChest,x:'66%',y:'62%',w:170},{art:PROPS.bigShell,x:'80%',y:'20%',w:120} ] },
-  { name:'Dino Jungle', bg:BG.dino, size:46, speed:198, decoys:['dino','banana','rubberduck','princess','whitecrow','soap'],
-    chaos:['🍃','🪨','✨','🦟'], chaosCount:12,
+  { name:'Dino Jungle', bg:BG.dino, size:46, speed:176,
+    decoyPool:['dino','banana','rubberduck','princess','whitecrow','soap','penguin'], decoyBase:6,
+    chaosPool:['🍃','🪨','✨','🦟'], chaosBase:12,
     props:[ {art:PROPS.palmTree,x:'0%',y:'12%',w:200},{art:PROPS.bigLeaf,x:'70%',y:'20%',w:150},
             {art:PROPS.boulder,x:'6%',y:'62%',w:150},{art:PROPS.eggNest,x:'56%',y:'64%',w:160} ] },
 ];
 
-const START_SPOTS = [[12,32],[68,28],[24,66],[62,70],[44,46],[82,54],[8,52],[48,74],[34,22],[76,40]];
+/* ---------- DIFFICULTY ---------- */
+const DIFF = {
+  easy:   { find:3, speedMul:0.60, sizeMul:1.30, decoyMul:0.4, chaosMul:0.4, chaosSpeed:0.7 },
+  medium: { find:4, speedMul:1.00, sizeMul:1.00, decoyMul:1.0, chaosMul:1.0, chaosSpeed:1.0 },
+  hard:   { find:9, speedMul:1.42, sizeMul:0.85, decoyMul:1.5, chaosMul:1.6, chaosSpeed:1.3 },
+};
+
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+function pickN(pool,n){ const out=[]; let bag=shuffle(pool); for(let i=0;i<n;i++){ if(!bag.length) bag=shuffle(pool); out.push(bag.pop()); } return out; }
+function genSpots(n,W,H){
+  const spots=[]; const top=84, padX=18, padB=18;
+  const cols=Math.max(1,Math.ceil(Math.sqrt(n * (W/Math.max(1,H)))));
+  const rows=Math.max(1,Math.ceil(n/cols));
+  const cw=(W-2*padX)/cols, ch=(H-top-padB)/rows;
+  let i=0;
+  for(let r=0;r<rows && i<n;r++) for(let c=0;c<cols && i<n;c++){
+    const x=padX + c*cw + cw*0.5 + (Math.random()-0.5)*cw*0.45;
+    const y=top + r*ch + ch*0.5 + (Math.random()-0.5)*ch*0.45;
+    spots.push([x,y]); i++;
+  }
+  return shuffle(spots);
+}
 
 /* ---------- STATE ---------- */
 let mine=null, level=0, found=0, oops=0, totalOops=0;
+let difficulty='medium', findCount=4, currentTargets=[];
 let movers=[], rafId=null, lastT=0;
 
 function show(id){
@@ -543,15 +654,17 @@ function show(id){
 /* ---------- TITLE floaties ---------- */
 (function buildFloaties(){
   const box=document.getElementById('floaties');
-  const pos=[[8,18],[80,14],[12,74],[78,72],[46,10]];
-  KEYS.forEach((k,i)=>{
+  const pos=[[8,16],[80,12],[10,72],[80,70],[46,8],[28,44],[68,46],[48,78]];
+  KEYS.slice(0,pos.length).forEach((k,i)=>{
     const d=document.createElement('div'); d.className='floaty';
-    d.style.left=pos[i][0]+'%'; d.style.top=pos[i][1]+'%'; d.style.animationDelay=(i*0.5)+'s';
+    d.style.left=pos[i][0]+'%'; d.style.top=pos[i][1]+'%'; d.style.animationDelay=(i*0.4)+'s';
     d.innerHTML=ART[k]; box.appendChild(d);
   });
 })();
 
-/* ---------- SELECT / CONFIRM ---------- */
+/* ---------- FLOW ---------- */
+function goDifficulty(){ ensureAudio(); stopMovement(); show('s-difficulty'); }
+function chooseDiff(key){ difficulty=key; goSelect(); }
 function goSelect(){ ensureAudio(); stopMovement(); buildPicker(); show('s-select'); }
 function buildPicker(){
   const grid=document.getElementById('pickGrid'); grid.innerHTML='';
@@ -580,21 +693,23 @@ function make(cls, art, size){
   el.style.animationDelay=(Math.random()*0.6)+'s';
   return el;
 }
-function place(el, spot, L){
-  const scene=document.getElementById('scene');
-  const W=scene.clientWidth||window.innerWidth, H=scene.clientHeight||window.innerHeight;
-  const x=spot[0]/100*W, y=Math.max(72, spot[1]/100*H);
+function place(el, xy, size, speed){
   const ang=Math.random()*Math.PI*2;
-  movers.push({ el, x, y, size:L.size, vx:Math.cos(ang)*L.speed, vy:Math.sin(ang)*L.speed });
-  el.style.left=x+'px'; el.style.top=y+'px';
+  movers.push({ el, x:xy[0], y:xy[1], size, vx:Math.cos(ang)*speed, vy:Math.sin(ang)*speed });
+  el.style.left=xy[0]+'px'; el.style.top=xy[1]+'px';
 }
 
 function buildLevel(){
   found=0; oops=0;
-  const L=LEVELS[level];
+  const L=LEVELS[level], d=DIFF[difficulty];
   const scene=document.getElementById('scene');
   scene.innerHTML=L.bg;
   const W=scene.clientWidth||window.innerWidth, H=scene.clientHeight||window.innerHeight;
+
+  const size=Math.round(L.size*d.sizeMul);
+  const speed=L.speed*d.speedMul;
+  const decoyCount=clamp(Math.round(L.decoyBase*d.decoyMul),1,7);
+  const chaosCount=clamp(Math.round(L.chaosBase*d.chaosMul),3,16);
 
   L.props.forEach(p=>{
     const el=document.createElement('div'); el.className='prop';
@@ -605,42 +720,45 @@ function buildLevel(){
   movers=[];
 
   // floating random chaos (not clickable)
-  const chaosSet=L.chaos||['✨'];
-  const chaosCount=L.chaosCount||6;
+  const chaosSet=L.chaosPool||['✨'];
   for(let i=0;i<chaosCount;i++){
     const el=document.createElement('div'); el.className='chaos';
     el.textContent=chaosSet[i%chaosSet.length];
     const sz=22+Math.random()*20; el.style.fontSize=sz+'px';
     scene.appendChild(el);
-    const x=Math.random()*(W-40)+10, y=Math.max(72, Math.random()*(H-120)+72);
-    const ang=Math.random()*Math.PI*2, sp=45+Math.random()*70;
+    const x=Math.random()*(W-40)+10, y=Math.max(84, Math.random()*(H-120)+84);
+    const ang=Math.random()*Math.PI*2, sp=(42+Math.random()*66)*d.chaosSpeed;
     movers.push({ el, x, y, size:sz, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp });
     el.style.left=x+'px'; el.style.top=y+'px';
   }
 
-  // real stuffies + fake stuffies
+  // real stuffies to find (some of the others, changes each level) + fake stuffies
   const others=KEYS.filter(k=>k!==mine);
-  const decoys=L.decoys||[];
-  const spots=shuffle(START_SPOTS).slice(0, others.length+decoys.length);
+  findCount=Math.min(d.find, others.length);
+  currentTargets=shuffle(others).slice(0, findCount);
+  const decoyList=pickN(L.decoyPool, decoyCount);
+
+  const spots=genSpots(findCount+decoyList.length, W, H);
   let si=0;
-  others.forEach(k=>{
-    const el=make('hidden-stuffie', ART[k], L.size);
+  currentTargets.forEach(k=>{
+    const el=make('hidden-stuffie', ART[k], size);
     el.onclick=()=>findStuffie(el,k);
-    scene.appendChild(el); place(el, spots[si++], L);
+    scene.appendChild(el); place(el, spots[si++], size, speed);
   });
-  decoys.forEach(k=>{
-    const el=make('hidden-stuffie', DECOY[k].art, L.size);
+  decoyList.forEach(k=>{
+    const el=make('hidden-stuffie', DECOY[k].art, size);
     el.onclick=()=>tapDecoy(el,k);
-    scene.appendChild(el); place(el, spots[si++], L);
+    scene.appendChild(el); place(el, spots[si++], size, speed);
   });
 
   document.getElementById('levelPill').textContent='🌟 Level '+(level+1)+' · '+L.name;
   document.getElementById('foundNum').textContent='0';
+  document.getElementById('foundTarget').textContent=findCount;
   document.getElementById('oopsNum').textContent='0';
   document.getElementById('mePill').innerHTML=ART[mine]+'<span>me!</span>';
 
   const t=document.createElement('div'); t.className='toast';
-  t.textContent='Find 4 real stuffies — dodge the fakes! 🕵️';
+  t.textContent='Find '+findCount+' real stuffies — dodge the fakes! 🕵️';
   scene.appendChild(t); setTimeout(()=>t.remove(),2200);
 
   startMovement();
@@ -684,7 +802,7 @@ function findStuffie(el,k){
     s.style.top=(rect.top+8)+'px';
     app.appendChild(s); setTimeout(()=>s.remove(),700);
   }
-  if(found>=KEYS.length-1) setTimeout(levelClear,650);
+  if(found>=findCount) setTimeout(levelClear,650);
 }
 
 function tapDecoy(el,k){
@@ -704,10 +822,10 @@ function tapDecoy(el,k){
 function levelClear(){
   stopMovement();
   if(level>=LEVELS.length-1){ winGame(); return; }
-  document.getElementById('ovLevelDance').innerHTML=KEYS.filter(k=>k!==mine).map(k=>ART[k]).join('');
+  document.getElementById('ovLevelDance').innerHTML=currentTargets.map(k=>ART[k]).join('');
   document.getElementById('ovLevelTitle').textContent='Level '+(level+1)+' Clear! 🎉';
-  const oopsMsg = oops===0 ? 'Perfect — zero oops! 🌟' : ('Oops taps: '+oops);
-  document.getElementById('ovLevelText').textContent=oopsMsg+'  Ready for '+LEVELS[level+1].name+'? It gets faster!';
+  const oopsMsg = oops===0 ? 'Perfect — zero oops! 🌟' : ('Oops taps: '+oops+'.');
+  document.getElementById('ovLevelText').textContent=oopsMsg+' Ready for '+LEVELS[level+1].name+'?';
   document.getElementById('ovLevel').classList.add('active');
   playFound();
 }
