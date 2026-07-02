@@ -96,7 +96,7 @@
 
   .hud{
     position:absolute; top:0; left:0; right:0; z-index:20;
-    display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;
+    display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
     padding:10px 12px; background:linear-gradient(#ffffffdd,#ffffff00); pointer-events:none;
   }
   .hud .pill{
@@ -107,6 +107,10 @@
   .hud .pill.me{ cursor:pointer; }
   .found-count b{ color:var(--tomato); font-size:18px; }
   .oops-count b{ color:#e0653c; font-size:18px; }
+  #timerPill b{ color:var(--teal); font-size:18px; }
+  #timerPill.low{ background:var(--tomato); color:#fff; box-shadow:0 4px 0 #c53d37; animation:tick .5s ease-in-out infinite; }
+  #timerPill.low b{ color:#fff; }
+  @keyframes tick{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.08);} }
 
   .hidden-stuffie{
     position:absolute; z-index:5; cursor:pointer;
@@ -148,16 +152,27 @@
   .overlay.active{ display:flex; }
   .overlay .card-box{
     background:#fff; border-radius:30px; padding:24px 20px; box-shadow:0 16px 40px #00000040;
-    max-width:440px; width:100%; display:flex; flex-direction:column; align-items:center; gap:9px;
+    max-width:460px; width:100%; display:flex; flex-direction:column; align-items:center; gap:9px;
   }
   .overlay h2{ font-size:clamp(26px,7vw,40px); margin:0; color:var(--grass); }
   .overlay p{ font-size:17px; margin:0; color:var(--ink); }
-  .overlay .medal{ font-size:46px; margin:0; }
-  .dance{ display:flex; gap:5px; margin:6px 0; flex-wrap:wrap; justify-content:center; }
-  .dance svg{ width:46px; height:46px; animation:dance 1s ease-in-out infinite; }
+  .dance{ display:flex; gap:5px; margin:2px 0; flex-wrap:wrap; justify-content:center; }
+  .dance svg{ width:42px; height:42px; animation:dance 1s ease-in-out infinite; }
   .dance svg:nth-child(2n){ animation-delay:.12s; } .dance svg:nth-child(3n){ animation-delay:.24s; }
   .dance svg:nth-child(4n){ animation-delay:.36s; } .dance svg:nth-child(5n){ animation-delay:.48s; }
   @keyframes dance{ 0%,100%{ transform:translateY(0) rotate(-8deg);} 50%{ transform:translateY(-14px) rotate(8deg);} }
+
+  /* countdown */
+  #ovCount{ background:#3a2e4a9e; }
+  .count-num{ font-family:var(--font); font-weight:700; color:#fff; font-size:clamp(90px,32vw,240px); line-height:1; text-shadow:5px 5px 0 #00000030; }
+  @keyframes countPop{ 0%{ transform:scale(.3); opacity:0;} 40%{ transform:scale(1.15); opacity:1;} 100%{ transform:scale(1); opacity:1;} }
+
+  /* results scoreboard */
+  .res-list{ width:100%; display:flex; flex-direction:column; gap:6px; margin:4px 0; max-height:42vh; overflow-y:auto; }
+  .res-row{ display:flex; align-items:center; gap:8px; background:#F6F1E7; border-radius:14px; padding:6px 10px; }
+  .res-lvl{ flex:1; text-align:left; font-weight:700; font-size:14px; color:var(--ink); }
+  .res-time{ font-weight:700; font-size:14px; color:var(--plum); }
+  .res-medal{ display:flex; align-items:center; gap:4px; font-weight:700; font-size:13px; color:var(--ink); min-width:74px; justify-content:flex-end; }
 
   .confetti{ position:absolute; top:-20px; width:12px; height:16px; z-index:40; border-radius:2px; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(105vh) rotate(720deg);} }
@@ -175,11 +190,11 @@
 
   <section id="s-difficulty" class="screen">
     <div class="screen-title">Choose your challenge!</div>
-    <div class="subtitle" style="margin:0 0 20px">How tricky do you want it? 🌶️</div>
+    <div class="subtitle" style="margin:0 0 20px">How much time do you want? ⏱️</div>
     <div class="diff-list">
-      <button class="btn grass big-diff" onclick="chooseDiff('easy')">🌱 Easy<small>slow, big & calm — find 3</small></button>
-      <button class="btn gold big-diff" onclick="chooseDiff('medium')">⭐ Medium<small>just right — find 4</small></button>
-      <button class="btn big-diff" onclick="chooseDiff('hard')">🌶️ Super Mac &amp; Cheesy Hard<small>find ALL 9, SUPER fast!</small></button>
+      <button class="btn grass big-diff" onclick="chooseDiff('easy')">🌱 Easy<small>slow & big — 60 seconds</small></button>
+      <button class="btn gold big-diff" onclick="chooseDiff('medium')">⭐ Medium<small>just right — 45 seconds</small></button>
+      <button class="btn big-diff" onclick="chooseDiff('hard')">🌶️ Super Mac &amp; Cheesy Hard<small>SUPER fast — 30 seconds!</small></button>
     </div>
   </section>
 
@@ -201,25 +216,30 @@
   <section id="s-game" class="screen" style="padding:0">
     <div id="scene"></div>
     <div class="hud">
-      <div class="pill" id="levelPill">🌟 Level 1</div>
-      <div class="pill found-count">Found <b id="foundNum">0</b>/<b id="foundTarget">4</b></div>
+      <div class="pill" id="levelPill">🌟 L1</div>
+      <div class="pill found-count">🧸 <b id="foundNum">0</b>/<b id="foundTarget">9</b></div>
+      <div class="pill" id="timerPill">⏱ <b id="timerNum">0:30</b></div>
       <div class="pill oops-count">😅 <b id="oopsNum">0</b></div>
       <div class="pill me" id="mePill" onclick="playMine()"></div>
     </div>
+
+    <div class="overlay" id="ovCount"><div id="ovCountNum" class="count-num">3</div></div>
+
     <div class="overlay" id="ovLevel">
       <div class="card-box">
         <h2 id="ovLevelTitle">Level Clear! 🎉</h2>
-        <div class="dance" id="ovLevelDance"></div>
-        <p id="ovLevelText">You found all the stuffies!</p>
-        <button class="btn gold" id="ovLevelBtn" onclick="nextLevel()">Next level →</button>
+        <div id="ovLevelMedal"></div>
+        <p id="ovLevelText"></p>
+        <button class="btn gold" id="ovLevelBtn">Next level →</button>
       </div>
     </div>
+
     <div class="overlay" id="ovWin">
       <div class="card-box">
         <h2>You did it! 🏆</h2>
-        <div class="medal" id="ovWinMedal">🥇</div>
         <div class="dance" id="ovWinDance"></div>
-        <p id="ovWinText">You found every stuffie in the whole Stuffie Squad!</p>
+        <div id="ovWinList" class="res-list"></div>
+        <p id="ovWinTotal"></p>
         <button class="btn" onclick="playAgain()">Play again! 🔁</button>
       </div>
     </div>
@@ -495,7 +515,6 @@ function playFridge(){ ensureAudio(); tone(90,0.5,'triangle',0,0.22); tone(93,0.
 function playClock(){ ensureAudio(); tone(1400,0.04,'square',0,0.16); tone(1400,0.04,'square',0.18,0.16); tone(1900,0.25,'sine',0.36,0.18); }
 function playFound(){ ensureAudio(); tone(523,0.12,'sine',0,0.25); tone(784,0.16,'sine',0.1,0.25); }
 function playWin(){ ensureAudio(); [523,659,784,1046].forEach((f,i)=>tone(f,0.3,'triangle',i*0.14,0.22)); }
-/* decoy silly sounds + the "nope" buzzer */
 function playNope(){ ensureAudio(); tone(320,0.1,'square',0,0.18,240); tone(210,0.16,'square',0.1,0.18,150); }
 function playPenguin(){ ensureAudio(); tone(250,0.09,'square',0,0.2); tone(230,0.09,'square',0.11,0.2); }
 function playPrincess(){ ensureAudio(); tone(660,0.12,'sine',0,0.18,990); }
@@ -617,12 +636,37 @@ const LEVELS = [
             {art:PROPS.boulder,x:'6%',y:'62%',w:150},{art:PROPS.eggNest,x:'56%',y:'64%',w:160} ] },
 ];
 
-/* ---------- DIFFICULTY ---------- */
+/* ---------- DIFFICULTY (now sets the TIMER) ---------- */
 const DIFF = {
-  easy:   { find:3, speedMul:0.60, sizeMul:1.30, decoyMul:0.4, chaosMul:0.4, chaosSpeed:0.7 },
-  medium: { find:4, speedMul:1.00, sizeMul:1.00, decoyMul:1.0, chaosMul:1.0, chaosSpeed:1.0 },
-  hard:   { find:9, speedMul:1.42, sizeMul:0.85, decoyMul:1.5, chaosMul:1.6, chaosSpeed:1.3 },
+  easy:   { timeSec:60, speedMul:0.60, sizeMul:1.30, decoyMul:0.4, chaosMul:0.4, chaosSpeed:0.7 },
+  medium: { timeSec:45, speedMul:1.00, sizeMul:1.00, decoyMul:1.0, chaosMul:1.0, chaosSpeed:1.0 },
+  hard:   { timeSec:30, speedMul:1.42, sizeMul:0.85, decoyMul:1.5, chaosMul:1.6, chaosSpeed:1.3 },
 };
+
+/* ---------- MEDALS (gold -> pink, by stuffies found) ---------- */
+const MEDALS=[
+  {min:9,name:'Gold',color:'#F4B92E'},
+  {min:8,name:'Silver',color:'#C3CAD3'},
+  {min:7,name:'Bronze',color:'#C88A4A'},
+  {min:6,name:'Purple',color:'#8A5CD8'},
+  {min:5,name:'Blue',color:'#3FA9F5'},
+  {min:4,name:'Green',color:'#4CB963'},
+  {min:3,name:'Lemon Green',color:'#B6D94C'},
+  {min:2,name:'Black',color:'#3A3A44'},
+  {min:1,name:'Pink',color:'#FF7AA8'},
+];
+function medalForCount(n){ for(const m of MEDALS){ if(n>=m.min) return m; } return {name:'No medal',color:'#D8D2C4'}; }
+function medalBadge(color,size){
+  const w=size, h=Math.round(size*1.32);
+  return '<svg viewBox="0 0 40 52" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg">'+
+    '<path d="M13 3 L21 29 L14 29 Z" fill="#FF5B54"/><path d="M27 3 L26 29 L19 29 Z" fill="#3FA9F5"/>'+
+    '<circle cx="20" cy="37" r="14" fill="'+color+'" stroke="#0000002e" stroke-width="1.5"/>'+
+    '<circle cx="20" cy="37" r="14" fill="none" stroke="#ffffff66" stroke-width="2.5"/>'+
+    '<path d="M20 29 l2.3 4.7 5.2 .5 -3.9 3.5 1.1 5.1 -4.7-2.7 -4.7 2.7 1.1 -5.1 -3.9 -3.5 5.2 -.5 z" fill="#ffffffe0"/>'+
+    '</svg>';
+}
+function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); const m=Math.floor(sec/60), s=sec%60; return m+':'+(s<10?'0':'')+s; }
+function fmtTook(sec){ return sec.toFixed(1)+'s'; }
 
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
@@ -643,8 +687,10 @@ function genSpots(n,W,H){
 
 /* ---------- STATE ---------- */
 let mine=null, level=0, found=0, oops=0, totalOops=0;
-let difficulty='medium', findCount=4, currentTargets=[];
+let difficulty='medium';
+let targets=[], targetCount=9, results=[];
 let movers=[], rafId=null, lastT=0;
+let levelStartTime=0, levelLimitMs=0, timerActive=false;
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -663,9 +709,9 @@ function show(id){
 })();
 
 /* ---------- FLOW ---------- */
-function goDifficulty(){ ensureAudio(); stopMovement(); show('s-difficulty'); }
+function goDifficulty(){ ensureAudio(); stopAll(); show('s-difficulty'); }
 function chooseDiff(key){ difficulty=key; goSelect(); }
-function goSelect(){ ensureAudio(); stopMovement(); buildPicker(); show('s-select'); }
+function goSelect(){ ensureAudio(); stopAll(); buildPicker(); show('s-select'); }
 function buildPicker(){
   const grid=document.getElementById('pickGrid'); grid.innerHTML='';
   KEYS.forEach(k=>{
@@ -685,7 +731,9 @@ function chooseStuffie(k){
 }
 
 /* ---------- GAME ---------- */
-function startGame(){ level=0; totalOops=0; show('s-game'); requestAnimationFrame(buildLevel); }
+function startGame(){ level=0; totalOops=0; results=[]; show('s-game'); startRound(); }
+function startRound(){ prepLevel(); runCountdown(startLevel); }
+function nextLevel(){ document.getElementById('ovLevel').classList.remove('active'); level++; startRound(); }
 
 function make(cls, art, size){
   const el=document.createElement('div'); el.className=cls;
@@ -699,7 +747,7 @@ function place(el, xy, size, speed){
   el.style.left=xy[0]+'px'; el.style.top=xy[1]+'px';
 }
 
-function buildLevel(){
+function prepLevel(){
   found=0; oops=0;
   const L=LEVELS[level], d=DIFF[difficulty];
   const scene=document.getElementById('scene');
@@ -718,8 +766,6 @@ function buildLevel(){
   });
 
   movers=[];
-
-  // floating random chaos (not clickable)
   const chaosSet=L.chaosPool||['✨'];
   for(let i=0;i<chaosCount;i++){
     const el=document.createElement('div'); el.className='chaos';
@@ -732,15 +778,13 @@ function buildLevel(){
     el.style.left=x+'px'; el.style.top=y+'px';
   }
 
-  // real stuffies to find (some of the others, changes each level) + fake stuffies
-  const others=KEYS.filter(k=>k!==mine);
-  findCount=Math.min(d.find, others.length);
-  currentTargets=shuffle(others).slice(0, findCount);
+  // ALL the other stuffies are hidden this level (find as many as you can!)
+  targets=shuffle(KEYS.filter(k=>k!==mine));
+  targetCount=targets.length;
   const decoyList=pickN(L.decoyPool, decoyCount);
-
-  const spots=genSpots(findCount+decoyList.length, W, H);
+  const spots=genSpots(targetCount+decoyList.length, W, H);
   let si=0;
-  currentTargets.forEach(k=>{
+  targets.forEach(k=>{
     const el=make('hidden-stuffie', ART[k], size);
     el.onclick=()=>findStuffie(el,k);
     scene.appendChild(el); place(el, spots[si++], size, speed);
@@ -751,16 +795,35 @@ function buildLevel(){
     scene.appendChild(el); place(el, spots[si++], size, speed);
   });
 
-  document.getElementById('levelPill').textContent='🌟 Level '+(level+1)+' · '+L.name;
+  document.getElementById('levelPill').textContent='🌟 L'+(level+1)+' · '+L.name;
   document.getElementById('foundNum').textContent='0';
-  document.getElementById('foundTarget').textContent=findCount;
+  document.getElementById('foundTarget').textContent=targetCount;
   document.getElementById('oopsNum').textContent='0';
+  document.getElementById('timerNum').textContent=fmtClock(d.timeSec);
+  document.getElementById('timerPill').classList.remove('low');
   document.getElementById('mePill').innerHTML=ART[mine]+'<span>me!</span>';
+  levelLimitMs=d.timeSec*1000;
+}
 
-  const t=document.createElement('div'); t.className='toast';
-  t.textContent='Find '+findCount+' real stuffies — dodge the fakes! 🕵️';
-  scene.appendChild(t); setTimeout(()=>t.remove(),2200);
+function runCountdown(cb){
+  const ov=document.getElementById('ovCount'), num=document.getElementById('ovCountNum');
+  ov.classList.add('active');
+  const seq=['3','2','1','GO!']; let i=0;
+  const tick=()=>{
+    num.textContent=seq[i];
+    num.style.animation='none'; void num.offsetWidth; num.style.animation='countPop .55s ease';
+    ensureAudio();
+    if(seq[i]==='GO!') tone(880,0.22,'square',0,0.2,660); else tone(440,0.12,'sine',0,0.18);
+    i++;
+    if(i<seq.length) setTimeout(tick,650);
+    else setTimeout(()=>{ ov.classList.remove('active'); cb(); }, 480);
+  };
+  tick();
+}
 
+function startLevel(){
+  levelStartTime=performance.now();
+  timerActive=true;
   startMovement();
 }
 
@@ -769,6 +832,11 @@ function startMovement(){
   const step=(t)=>{
     if(!lastT) lastT=t;
     const dt=Math.min(0.05,(t-lastT)/1000); lastT=t;
+    if(timerActive){
+      const left=levelLimitMs-(performance.now()-levelStartTime);
+      updateTimer(left);
+      if(left<=0){ timerActive=false; levelEnd('timeout'); return; }
+    }
     const scene=document.getElementById('scene');
     const W=scene.clientWidth||window.innerWidth;
     const H=scene.clientHeight||window.innerHeight;
@@ -786,6 +854,13 @@ function startMovement(){
   rafId=requestAnimationFrame(step);
 }
 function stopMovement(){ cancelAnimationFrame(rafId); rafId=null; movers=[]; }
+function stopAll(){ timerActive=false; stopMovement(); }
+
+function updateTimer(ms){
+  document.getElementById('timerNum').textContent=fmtClock(ms/1000);
+  const pill=document.getElementById('timerPill');
+  if(ms/1000<=5) pill.classList.add('low'); else pill.classList.remove('low');
+}
 
 function findStuffie(el,k){
   if(el.classList.contains('found')) return;
@@ -802,7 +877,7 @@ function findStuffie(el,k){
     s.style.top=(rect.top+8)+'px';
     app.appendChild(s); setTimeout(()=>s.remove(),700);
   }
-  if(found>=findCount) setTimeout(levelClear,650);
+  if(found>=targetCount){ timerActive=false; setTimeout(()=>levelEnd('cleared'),480); }
 }
 
 function tapDecoy(el,k){
@@ -819,32 +894,41 @@ function tapDecoy(el,k){
   app.appendChild(n); setTimeout(()=>n.remove(),850);
 }
 
-function levelClear(){
-  stopMovement();
-  if(level>=LEVELS.length-1){ winGame(); return; }
-  document.getElementById('ovLevelDance').innerHTML=currentTargets.map(k=>ART[k]).join('');
-  document.getElementById('ovLevelTitle').textContent='Level '+(level+1)+' Clear! 🎉';
-  const oopsMsg = oops===0 ? 'Perfect — zero oops! 🌟' : ('Oops taps: '+oops+'.');
-  document.getElementById('ovLevelText').textContent=oopsMsg+' Ready for '+LEVELS[level+1].name+'?';
+function levelEnd(reason){
+  timerActive=false; stopMovement();
+  const d=DIFF[difficulty];
+  const elapsed=(performance.now()-levelStartTime)/1000;
+  const timeSec = reason==='timeout' ? d.timeSec : Math.min(d.timeSec, elapsed);
+  const medal=medalForCount(found);
+  results.push({ name:LEVELS[level].name, timeSec, found, medal });
+
+  const cleared = reason==='cleared';
+  document.getElementById('ovLevelTitle').textContent = cleared ? 'All found! 🎉' : "Time's Up! ⏰";
+  document.getElementById('ovLevelMedal').innerHTML = found>0 ? medalBadge(medal.color,66) : '😅';
+  document.getElementById('ovLevelText').innerHTML =
+    'You found <b>'+found+'/'+targetCount+'</b> stuffies in <b>'+fmtTook(timeSec)+'</b>!<br>'+
+    (found>0 ? 'Medal: <b>'+medal.name+'</b>' : 'No medal this time — try again!');
+  const btn=document.getElementById('ovLevelBtn');
+  if(level>=LEVELS.length-1){ btn.textContent='See results 🏆'; btn.onclick=showFinal; }
+  else { btn.textContent='Next level →'; btn.onclick=nextLevel; }
   document.getElementById('ovLevel').classList.add('active');
   playFound();
 }
-function nextLevel(){
+
+function showFinal(){
   document.getElementById('ovLevel').classList.remove('active');
-  level++; requestAnimationFrame(buildLevel);
-}
-function winGame(){
   document.getElementById('ovWinDance').innerHTML=KEYS.map(k=>ART[k]).join('');
-  let medal,msg;
-  if(totalOops===0){ medal='🥇'; msg='A GOLD medal! You beat all 5 worlds with ZERO oops taps! You are the ultimate stuffie finder, Kiyaan! 💖'; }
-  else if(totalOops<=3){ medal='🥈'; msg='A SILVER medal! You beat all 5 worlds with only '+totalOops+' oops taps! Amazing, Kiyaan! 💖'; }
-  else if(totalOops<=7){ medal='🥉'; msg='A BRONZE medal! You beat all 5 worlds with '+totalOops+' oops taps. Great job, Kiyaan! 💖'; }
-  else { medal='🏅'; msg='You beat all 5 worlds with '+totalOops+' oops taps! Play again to get fewer oops and win gold! 💖'; }
-  document.getElementById('ovWinMedal').textContent=medal;
-  document.getElementById('ovWinText').textContent=msg;
+  let totalTime=0; results.forEach(r=>totalTime+=r.timeSec);
+  document.getElementById('ovWinList').innerHTML = results.map((r,i)=>
+    '<div class="res-row"><span class="res-lvl">'+(i+1)+'. '+r.name+'</span>'+
+    '<span class="res-time">'+fmtTook(r.timeSec)+'</span>'+
+    '<span class="res-medal">'+medalBadge(r.medal.color,24)+r.medal.name+'</span></div>'
+  ).join('');
+  document.getElementById('ovWinTotal').innerHTML='Total time: <b>'+fmtTook(totalTime)+'</b> · Oops taps: <b>'+totalOops+'</b>';
   document.getElementById('ovWin').classList.add('active');
   playWin(); rainConfetti();
 }
+
 function rainConfetti(){
   const app=document.getElementById('app');
   const colors=['#FF5B54','#F4B92E','#22B8B0','#8A5CD8','#4CB963'];
@@ -859,7 +943,8 @@ function playMine(){ if(mine) STUFFIES[mine].play(); }
 function playAgain(){
   document.getElementById('ovWin').classList.remove('active');
   document.getElementById('ovLevel').classList.remove('active');
-  stopMovement(); mine=null; level=0; found=0; oops=0; totalOops=0; show('s-title');
+  document.getElementById('ovCount').classList.remove('active');
+  stopAll(); mine=null; level=0; found=0; oops=0; totalOops=0; results=[]; show('s-title');
 }
 </script>
 </body>
